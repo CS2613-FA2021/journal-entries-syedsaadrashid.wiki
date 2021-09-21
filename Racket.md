@@ -1,4 +1,3 @@
-## Racket
 ### Syntax and semantics
 
 ### Data Structures and Libraries
