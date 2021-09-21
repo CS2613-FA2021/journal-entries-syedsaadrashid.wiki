@@ -1,4 +1,3 @@
-## JavaScript
 ### Syntax and semantics
 
 ### Data Structures and Libraries
