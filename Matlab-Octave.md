@@ -1,4 +1,3 @@
-## Matlab/Octave 
 ### Syntax and semantics  
 
 ### Data Structures and Libraries  
