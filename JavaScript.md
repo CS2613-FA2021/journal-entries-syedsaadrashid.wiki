@@ -15,7 +15,10 @@ JavaScript has primitive and non-primitive data structures. Primitive data struc
 Its a multi-paradigm language. It supports various data types and is very dynamic in nature. It is iterative, i.e., supports OOP and procedural programming. It is also declarative, i.e., supports functional programming as well.
 
 ### Under the Hood
-JavaScript runs on the client side of the web. 
+JavaScript runs on the client side of the web. It is interpreted language which means we don't have to compile before sending it over to the browser. The code is transformed into machine code before the execution of a program.
 
 References
+
 https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms
+
+https://javascript.plainenglish.io/a-beginners-guide-to-javascript-under-the-hood-bc60fc352163
