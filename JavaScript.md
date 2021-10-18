@@ -20,5 +20,4 @@ JavaScript runs on the client side of the web. It is interpreted language which 
 References
 
 https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms
-
 https://javascript.plainenglish.io/a-beginners-guide-to-javascript-under-the-hood-bc60fc352163
