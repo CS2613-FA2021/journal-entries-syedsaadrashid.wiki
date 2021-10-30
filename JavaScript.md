@@ -35,6 +35,14 @@
 >>`\n` character returns the position where the new line character was found  
 >>`\t` character returns the position where the tab was found  
 
+>IF/ELSE STATEMENTS
+>>`if` statement to specify a block of code to be executed if a condition is true. Use `else` if the condition is false.  
+```javascript
+let x = 5, y = 5;
+if(x==y) { console.log("This is true"); }
+else { console.log("This is false"); }
+```
+
 
 ### Data Structures and Libraries
 >JavaScript has various primitive data structures some of which are boolean, number, string, etc.  
@@ -91,13 +99,24 @@ if(a<b) { flag = true; }
 >>>Functional programming is a programming paradigm in which functions are used to generate and structure code. These functions take arguments as input and then display the output based on the inputs, which, given the same input, always produces the same output.  
 
 >>HTTP
->>>The Hyper Text Transfer Protocol (HTTP) stands for Hyper Text Transfer Protocol. The World Wide Web (WWWW) is all about communication between web clients and servers. Sending HTTP Requests and receiving HTTP Responses is how client computers and web servers communicate.  
+>>>HTTP stands for Hyper Text Transfer Protocol. The World Wide Web (WWW) is all about communication between web clients and servers. Sending HTTP Requests and receiving HTTP Responses is how client computers and web servers communicate.  
 
 
 ### Under the Hood
-JavaScript runs on the client side of the web. It is interpreted language which means we don't have to compile before sending it over to the browser. The code is transformed into machine code before the execution of a program.
+>JavaScript runs on the client side of the web. It is interpreted language which means we don't have to compile before sending it over to the browser. The code is transformed into machine code before the execution of a program. Every major browser has developed its own JS engine. V8 engine what Google Chrome uses because of its use in Node.js and Electron.  
+>1. First, JS downloads the code from the network  
+>2. The code is then parsed by V8 and converted to Abstract Syntax Tree (AST)
+>3. The Ignition interpreter produces bytecode based on the AST  
+>4. The engine then begins to execute the code and collect type feedback
+>5. The byte code, together with feedback data, can be given to the optimizing compiler to make it run faster. Based on this, the optimizing compiler makes some assumptions and then generates highly optimized machine code    
+>6. If one of the assumptions turns out to be erroneous at some stage, the optimizing compiler de-optimizes and returns control to the interpreter
 
 References
 
-https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms
-https://javascript.plainenglish.io/a-beginners-guide-to-javascript-under-the-hood-bc60fc352163
+https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms  
+https://javascript.plainenglish.io/a-beginners-guide-to-javascript-under-the-hood-bc60fc352163  
+https://www.freecodecamp.org/news/javascript-under-the-hood-v8/  
+https://opensource.com/article/17/6/functional-javascript  
+https://generalassemb.ly/blog/what-is-a-javascript-library/  
+https://slideplayer.com/slide/8257645/
+
