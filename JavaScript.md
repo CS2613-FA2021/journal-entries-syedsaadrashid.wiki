@@ -23,27 +23,76 @@
 >>     multi-line comment
 >>*/
 >>```
->OPERATORS
->>`+ = - / %` are needed to perform mathematical operations
+>OPERATORS  
+>>`+ = - / %` are needed to perform mathematical operations  
+>>`== ===` are used to compare two variables  
 
->>`== ===` are used to compare two variables.
-
->PRINTING
-
->>`console.log()` function is used to print statements on console and adds automatically adds a new line
-
->>`${}` is used for formatting
+>PRINTING  
+>>`console.log()` function is used to print statements on console and adds automatically adds a new line  
+>>`${}` is used for formatting  
 
 >WHITESPACE CHARACTERS
->>`\n` character returns the position where the new line character was found
+>>`\n` character returns the position where the new line character was found  
+>>`\t` character returns the position where the tab was found  
 
->>`\t` character returns the position where the tab was found
 
 ### Data Structures and Libraries
->JavaScript has primitive and non-primitive data structures. >Primitive data structures include Boolean, number, string, etc. >Non-primitive data structures include arrays, queue, linked, >lists, etc.
+>JavaScript has various primitive data structures some of which are boolean, number, string, etc.  
+>>boolean  
+>>>true/false are the boolean values stored in JavaScript. 
+```javascript
+let a=5, b=8;
+let flag = false;
+if(a<b) { flag = true; } 
+```  
+>>number
+>>> The number primitive represents integers and floating point values. Values of other data types can be converted to number using the `Number()` function.  
+>>>`Number.MAX_VAUE` is used to largest positive number  
+>>>`Number.MIN_VAUE` is used to smallest positive representable number   
+
+>>string
+>>>String can represented in different ways in JavaScript. `'Hello world'` `"Hello world"` ``Hello world``. There are also different string functions to perform different tasks on a string  
+>>>`return java.charAt(3)  // returns v`  
+>>>`toUpperCase()` converts all letter to uppercase  
+
+> Non-primitive data structures are mutable and they include arrays, queue, stacks, etc.  
+
+>>arrays  
+>>>Arrays are homogenous collection of data  
+>>>`let ar1 = [4, 1, 5, 83]` array of numbers  
+>>>`let ar2 = ["cs", "26", "13"]` array of strings  
+>>>`ar1.length` returns 4  
+>>>`ar2[0]` returns cs  
+
+>>queues  
+>>>queues work based on First In First Out (FIFO) operation  
+>>>`push()` is used to enqueue an item in a queue  
+>>> `shift()` method is used dequeue an item from of the queue  
+>>>![queue](https://www.javascripttutorial.net/wp-content/uploads/2016/08/JavaScript-Queue-Illustration.png)  
+
+>>stacks  
+>>>stacks work in Last In Fast Out (LIFO) operation   
+>>>`push()` is used to place an item at on top of the stack  
+>>> `pop()` is used to delete an item from top of the stack
+>>>![stackPush](https://www.javascripttutorial.net/wp-content/uploads/2016/08/JavaScript-Stack-Push-Operations.png)  
+>>>![stackPop](https://www.javascripttutorial.net/wp-content/uploads/2016/08/JavaScrippt-Stack-Pop.png)  
+
+>LIBRARIES  
+>>A JavaScript framework is a group of JavaScript code libraries that provide pre-written code for common programming tasks to web developers. Frameworks are context-specific structures that assist you in developing web applications inside that context.  
+>> HTML, CSS, JQUERY are some of the libraries that are used for web development.  
+
 
 ### Supported paradigms
-Its a multi-paradigm language. It supports various data types and is very dynamic in nature. It is iterative, i.e., supports OOP and procedural programming. It is also declarative, i.e., supports functional programming as well.
+>Its a multi-paradigm language. It supports various data types and is very dynamic in nature. It is iterative, i.e., supports OOP and procedural programming. It is also declarative, i.e., supports functional programming as well.  
+>>OOP  
+>>>Object-Oriented Programming (OOP) is a programming style that allows you to generate multiple objects from a single base object. The produced objects are referred to as instances, whereas the common object is referred to as a blueprint. Each instance has its own set of properties that aren't shared by others.  
+
+>>Functional Programming  
+>>>Functional programming is a programming paradigm in which functions are used to generate and structure code. These functions take arguments as input and then display the output based on the inputs, which, given the same input, always produces the same output.  
+
+>>HTTP
+>>>The Hyper Text Transfer Protocol (HTTP) stands for Hyper Text Transfer Protocol. The World Wide Web (WWWW) is all about communication between web clients and servers. Sending HTTP Requests and receiving HTTP Responses is how client computers and web servers communicate.  
+
 
 ### Under the Hood
 JavaScript runs on the client side of the web. It is interpreted language which means we don't have to compile before sending it over to the browser. The code is transformed into machine code before the execution of a program.
