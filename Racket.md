@@ -1,122 +1,154 @@
 ### Syntax and semantics
->KEYWORDS
->>`let` is used to declare a variable. Identifiers should either start with a letter or underscore. No special characters allowed except underscore. Subsequent characters may be letters, digits or underscore.
->>```javascript
->>let x = 10, y = 20;
->>let sum = 0;
->>sum = x + y;
->>```
->>`function` defines a function
->>```javascript
->>function sum(a, b) { return (a + b); }
->>```
->>`while, do ,for` are used for creating loops
->>```javascript
->>let a = 5, b = 9;
->>while (a<b) { a++; }
->>```
+>KEYWORDS  
+>>`define` is used to declare a variable or function  
+```
+(define (series mk)
+  (hc-append 4 (mk 5) (mk 10) (mk 20)))
+```
+>>`lambda` can be used create anonymous functions  
+```
+(define series
+  (lambda (mk)
+    (hc-append 4 (mk 5) (mk 10) (mk 20))))
+```
 >COMMENTS
->>Racket has a unique set of comments  
->>```
->>;This is a single line comment
->>#| This is a 
->>     multi-line comment
->>|#
->>```
+>>Racket has a unique set of comments. Single line comment starts with `;`. Block comments starts and ends with `#|` and `|#` respectively.
+```
+;This is a single line comment
+
+#| This is a 
+     multi-line 
+        comment
+|#
+```
 >OPERATORS  
 >>`+ = - / %` are needed to perform mathematical operations  
->>`== ===` are used to compare two variables  
+```
+(* 5 2) ; returns 10
+(+ (- (* 2 5) 9) 2) ; returns 3
+```
 
->PRINTING  
->>`console.log()` function is used to print statements on console and adds automatically adds a new line  
->>`${}` is used for formatting  
-
->WHITESPACE CHARACTERS
->>`\n` character returns the position where the new line character was found  
->>`\t` character returns the position where the tab was found  
+>LOOPS  
+>> `for` and `while` can be used for looping in Racket.
+```
+(define (while condition body)
+  (when (condition)
+    (body)
+    (while condition body)))
+```
 
 >IF/ELSE STATEMENTS
 >>`if` statement to specify a block of code to be executed if a condition is true. Use `else` if the condition is false.  
-```javascript
-let x = 5, y = 5;
-if(x==y) { console.log("This is true"); }
-else { console.log("This is false"); }
+```
+(if (= 25 (* 5 5))
+  'true-result
+  'false-result) ; correct syntax
+
+(if (= 63 (* 6 8))
+  "hello"
+  42
+  'true-result
+  'false-result) ; wrong: too many expressions after `if`
+```
+Use `let` to put multiple expressions in a branch
+```
+(if (= 42 (* 6 7))
+  (let ()
+    "foo"
+    42
+    'true-result)
+  'false-result)
 ```
 
 
 ### Data Structures and Libraries
->JavaScript has various primitive data structures some of which are boolean, number, string, etc.  
 >>boolean  
->>>true/false are the boolean values stored in JavaScript. 
-```javascript
-let a=5, b=8;
-let flag = false;
-if(a<b) { flag = true; } 
+>>>true/false are the boolean values stored in Racket. True is spelled #true or #t and False is spelled #false or #f. When used in a condi­tional expres­sion, every value other than #false counts as true.
+```
+(if #false  'true 'false) ; 'false
+(if "#f"    'true 'false) ; 'true 
+(if (not #false) 'true 'false) ; 'true
+(if (not #true)  'true 'false) ; 'false
 ```  
->>number
->>> The number primitive represents integers and floating point values. Values of other data types can be converted to number using the `Number()` function.  
->>>`Number.MAX_VAUE` is used to largest positive number  
->>>`Number.MIN_VAUE` is used to smallest positive representable number   
+>>list  
+>>>Lists of linked pairs, like iter­a­tion and recur­sion, are optimized for sequential access since they're made from linked pairs, so they're char­ac­ter­istic data structures.
+```
+> (list "red" "green" "blue") ; returns '("red" "green" "blue")
+```
+>>pair  
+>>> A pair holds two values. A pair is made with `cons`. 
+```
+(cons "bat" "ball") ; returns '(bat . ball) 
+```  
 
 >>string
->>>String can represented in different ways in JavaScript. `'Hello world'` `"Hello world"` ``Hello world``. There are also different string functions to perform different tasks on a string  
->>>`return java.charAt(3)  // returns v`  
->>>`toUpperCase()` converts all letter to uppercase  
-
-> Non-primitive data structures are mutable and they include arrays, queue, stacks, etc.  
-
->>arrays  
->>>Arrays are homogenous collection of data  
->>>`let ar1 = [4, 1, 5, 83]` array of numbers  
->>>`let ar2 = ["cs", "26", "13"]` array of strings  
->>>`ar1.length` returns 4  
->>>`ar2[0]` returns cs  
+>>>Strings are fixed-length arrays of characters. They can be mutable or immutable. Racket provide many built-in function for strings. Few examples are provided below.
+```
+(string-length "Hello") ; returns 5
+(string #\A #\p #\p #\l #\e) ; returns "Apple"
+(string-append-immutable "Hello" "Banana") ; returns "HelloBanana"
+``` 
+>>libraries
+>>>The `racket/draw` library provides tools for drawing basic bitmaps and PostScript files, as well as drawing contexts such as drawing contexts.  
+>>>The `racket/gui` library provides GUI widgets such as windows, buttons, checkboxes, and text fields and also includes a sophisticated and extensible text editor.  
+>>>The `pict` library provides a more functional abstraction layer over racket/draw. This layer is especially useful for creating slide presentations.  
+>>>The `2htdp/image` library is similar to `pict`. It is more streamlined for pedagogical use, but also slightly more specific to screen and bitmap drawing.
 
 >>queues  
->>>queues work based on First In First Out (FIFO) operation  
->>>`push()` is used to enqueue an item in a queue  
->>> `shift()` method is used dequeue an item from of the queue  
+>>> `require data/queue` module provides a simple mutable queue representation, providing first-in/first-out semantics.
+```
+(define q (make-queue))
+ 
+> (enqueue! q 1)
+> (dequeue! q)
+1
+
+> (enqueue! q 2)
+> (enqueue! q 3)
+> (dequeue! q)
+2
+
+> (dequeue! q)
+3
+```
 >>>![queue](https://www.javascripttutorial.net/wp-content/uploads/2016/08/JavaScript-Queue-Illustration.png)  
 
->>stacks  
->>>stacks work in Last In Fast Out (LIFO) operation   
->>>`push()` is used to place an item at on top of the stack  
->>> `pop()` is used to delete an item from top of the stack
->>>![stackPush](https://www.javascripttutorial.net/wp-content/uploads/2016/08/JavaScript-Stack-Push-Operations.png)  
->>>![stackPop](https://www.javascripttutorial.net/wp-content/uploads/2016/08/JavaScrippt-Stack-Pop.png)  
+>>structure  
+>>>An instance of a structure type is a first-class value that contains values for each field of the structure type. A structure type is a record datatype composed of fields. 
+```
+> (struct document (author title content))
+> (struct book document (publisher))
 
->LIBRARIES  
->>A JavaScript framework is a group of JavaScript code libraries that provide pre-written code for common programming tasks to web developers. Frameworks are context-specific structures that assist you in developing web applications inside that context.  
->> HTML, CSS, JQUERY are some of the libraries that are used for web development.  
+> (struct point (x y) #:inspector #f)
+> (point 3 5) ; returns (point 3 5)
+```
 
+### Supported Paradigms
+>The Racket programming language is multi-paradigm and can be used for functional, imperative, logical, and object-oriented programming  
+>>Functional Programming
+>>>Functional programmers write programs using only functions. The use of loops is forbidden in functional paradigms. This paradigm is often used when performing a lot of math-based calculations, because pure functions are not affected by anything mutable.   
 
-### Supported paradigms
->Its a multi-paradigm language. It supports various data types and is very dynamic in nature. It is iterative, i.e., supports OOP and procedural programming. It is also declarative, i.e., supports functional programming as well.  
+>>Imperative Programming
+>>>Procedural programming utilizes statements to change a program's state. Racket has access to mutable variables, vectors, and structs that can be used as procedural programming blocks.  
+>>Logical Programming
+>>>This paradigm is based on formal logic. Some of the logical programming languages are _racklog_ and _datalog_.  
+
 >>OOP  
->>>Object-Oriented Programming (OOP) is a programming style that allows you to generate multiple objects from a single base object. The produced objects are referred to as instances, whereas the common object is referred to as a blueprint. Each instance has its own set of properties that aren't shared by others.  
+>>>Racket also uses object-oriented programming! Objects are used as the basis for the object-oriented paradigm. Their attributes and functions define the objects. Additionally, Racket supports inheritance and overriding! 
 
->>Functional Programming  
->>>Functional programming is a programming paradigm in which functions are used to generate and structure code. These functions take arguments as input and then display the output based on the inputs, which, given the same input, always produces the same output.  
+>>Logical Programming  
+>>>To use logical programming in Racket, you will need to set the #lang to one of the previously mentioned languages. Racket has three logic programming languages, including racklog, datalog, and miniKanren.
 
->>HTTP
->>>HTTP stands for Hyper Text Transfer Protocol. The World Wide Web (WWW) is all about communication between web clients and servers. Sending HTTP Requests and receiving HTTP Responses is how client computers and web servers communicate.  
+### Under the Hood  
+>In each file, the #lang statement identifies which file should be used to interpret the code.  
+>The process involves passing the written code to another Racket program, which converts each line into a valid Racket expression, then executes it.  
+>In the interactive environment, Racket code is compiled instantly and not saved after the program executes. The raco command line tool can be used to compile Racket to an executable file. 
+>Racket has automatic memory management. Racket comes with a garbage collector and manages the memory that is used by each program automatically - a benefit to programmers who might struggle with memory leaks in a language such as C.  
 
-
-### Under the Hood
->JavaScript runs on the client side of the web. It is interpreted language which means we don't have to compile before sending it over to the browser. The code is transformed into machine code before the execution of a program. Every major browser has developed its own JS engine. V8 engine what Google Chrome uses because of its use in Node.js and Electron.  
->1. First, JS downloads the code from the network  
->2. The code is then parsed by V8 and converted to Abstract Syntax Tree (AST)
->3. The Ignition interpreter produces bytecode based on the AST  
->4. The engine then begins to execute the code and collect type feedback
->5. The byte code, together with feedback data, can be given to the optimizing compiler to make it run faster. Based on this, the optimizing compiler makes some assumptions and then generates highly optimized machine code    
->6. If one of the assumptions turns out to be erroneous at some stage, the optimizing compiler de-optimizes and returns control to the interpreter
-
-References
-
-https://subscription.packtpub.com/book/programming/9781838641917/13/ch13lvl1sec03/javascript-paradigms  
-https://javascript.plainenglish.io/a-beginners-guide-to-javascript-under-the-hood-bc60fc352163  
-https://www.freecodecamp.org/news/javascript-under-the-hood-v8/  
-https://opensource.com/article/17/6/functional-javascript  
-https://generalassemb.ly/blog/what-is-a-javascript-library/  
-https://slideplayer.com/slide/8257645/
+References:
+https://docs.racket-lang.org/reference/strings.html  
+https://beautifulracket.com/explainer/data-structures.html  
+https://docs.racket-lang.org/guide/keywords.html  
+https://stackoverflow.com/questions/60420545/the-while-loop-in-racket  
+https://docs.racket-lang.org/guide/More_Libraries.html  
 
