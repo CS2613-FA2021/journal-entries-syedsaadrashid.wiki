@@ -59,7 +59,28 @@ Use `let` to put multiple expressions in a branch
     'true-result)
   'false-result)
 ```
+>GENERATOR  
+>>The generator form uses a body that evaluates a yield function to return values from the generator. A generator is a procedure that returns a sequence of values, escalating the sequence each time the generator is called.
+```
+> (define g (generator ()
+              (let loop ([l '(x y z)])
+                (if (null? l)
+                    0
+                    (begin
+                      (yield (car l))
+                      (loop (cdr l)))))))
+> (g)
+'x
 
+> (g)
+'y
+
+> (g)
+'z
+
+> (g)
+0
+```
 
 ### Data Structures and Libraries
 >>boolean  
