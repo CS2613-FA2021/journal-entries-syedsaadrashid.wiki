@@ -60,7 +60,7 @@ Use `let` to put multiple expressions in a branch
   'false-result)
 ```
 >GENERATOR  
->>The generator form uses a body that evaluates a yield function to return values from the generator. A generator is a procedure that returns a sequence of values, escalating the sequence each time the generator is called.
+>>The generator form uses a body that evaluates a `yield` function to return values from the generator. A `generator()` is a procedure that returns a sequence of values, escalating the sequence each time the generator is called.
 ```
 > (define g (generator ()
               (let loop ([l '(x y z)])
