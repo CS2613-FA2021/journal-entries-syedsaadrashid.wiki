@@ -120,5 +120,6 @@ s = struct(field,value)
 >There is one thing that matters regarding all of this, which is that any matrix in MATLAB can be viewed as a vector (one index) or an array (multiple indexes), depending on your preferences.
 
 References
-
+[]()
+[]()
 
