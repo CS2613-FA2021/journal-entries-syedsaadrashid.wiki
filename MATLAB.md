@@ -120,6 +120,14 @@ s = struct(field,value)
 >There is one thing that matters regarding all of this, which is that any matrix in MATLAB can be viewed as a vector (one index) or an array (multiple indexes), depending on your preferences.
 
 References
+[Plot](https://www.mathworks.com/help/matlab/creating_plots/combine-multiple-plots.html) 
+[Data Types](https://www.mathworks.com/help/matlab/data-types.html)
+[struct](https://www.mathworks.com/help/matlab/ref/struct.html#d123e1372670) 
+[Characters and Strings](https://www.mathworks.com/help/matlab/characters-and-strings.html)
+[Matrices and Arrays](https://www.mathworks.com/help/matlab/learn_matlab/matrices-and-arrays.html)
+[Libraries](https://www.mathworks.com/help/comm/gs/accessing-the-block-libraries.html)
+[OOP](https://www.mathworks.com/products/matlab/object-oriented-programming.html)
+[Functional Programming with Anonymous Functions](https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/39735/versions/4/previews/html/functional_programming_examples.html)
 []()
-[]()
+[Under the hood](https://people.duke.edu/~jmp33/matlab/basic_syntax.html#24)
 
