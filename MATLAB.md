@@ -38,6 +38,7 @@
 >OPERATORS  
 >>`+ = - / %` are needed to perform mathematical operations  
 >>`== ===` are used to compare two variables  
+
 >IF/ELSE STATEMENTS   
 >>`if` statement to specify a block of code to be executed if a condition is true. Use `else` or `elseif` if `if` is false.   
 >>```MATLAB
