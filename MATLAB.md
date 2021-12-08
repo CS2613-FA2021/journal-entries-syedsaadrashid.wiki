@@ -118,7 +118,8 @@ s = struct(field,value)
 
 ### Under the Hood
 >All matrices in MATLAB are actually long vectors. When you ask for a specific entry, it converts the (row, column) notation to a vector index and grabs it. That's why it's so easy to change vector dimensions in MATLAB. We need to know the matrix size before we can convert the subscripts into indices because MATLAB stores entries in what is called "column major" order, i.e., it starts with the first column, then goes to the second column, etc.  
->There is one thing that matters regarding all of this, which is that any matrix in MATLAB can be viewed as a vector (one index) or an array (multiple indexes), depending on your preferences.
+>There is one thing that matters regarding all of this, which is that any matrix in MATLAB can be viewed as a vector (one index) or an array (multiple indexes), depending on your preferences.  
+>MATLAB has automatic memory management, which allows the user to ignore what's happening in memory so that they can focus on the problem they are trying to solve. 
 
 References  
 [Plot](https://www.mathworks.com/help/matlab/creating_plots/combine-multiple-plots.html)  
