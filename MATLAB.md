@@ -75,13 +75,13 @@
 >MATLAB stores numeric variables as floating-point values by default. Other data types store text, integer or single-precision values, or combinations of these values. 
 >>Structures
 >>>Structures are named collections of data that are used to represent something more complicated than a list of numbers. Structures contain a list of fields, each naming a sub-section of data. Here is an example provided from [mathworks.com](https://www.mathworks.com/help/matlab/ref/struct.html#d123e1372670)
-```matlab
-field = 'f';
-value = {'some text';
-         [10, 20, 30];
-         magic(5)};
-s = struct(field,value)
-```  
+>>>```matlab
+>>>field = 'f';
+>>>value = {'some text';
+>>>         [10, 20, 30];
+>>>         magic(5)};
+>>>s = struct(field,value)
+>>>```    
 >>Numeric
 >>> In MATLAB you may define integers, floating-point numbers, and signed and unsigned integers. MATLAB stores all numeric values as double-precision floating-point numbers by default. However, you may define any number, or array of numbers, as an integer.
 >>>`x = 5; % integer type`
